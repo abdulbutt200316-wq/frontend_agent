@@ -24,7 +24,7 @@ if not GROQ_API_KEY:
     st.error(
         "GROQ_API_KEY not found. Add it to a `.env` file (local) or to "
         "`st.secrets` (Streamlit Cloud: Settings → Secrets) as:\n\n"
-        "GROQ_API_KEY = \"your_key_here\""
+        "GROQ_API_KEY = \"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\""
     )
     st.stop()
 
@@ -106,6 +106,12 @@ if query := st.chat_input("e.g. Do we have Paracetamol in stock?"):
     st.session_state.messages.append({"role": "user", "content": query})
     with st.chat_message("user"):
         st.write(query)
+
+    with st.chat_message("assistant"):
+        with st.spinner("Looking it up..."):
+            answer = ask_agent(query)
+        st.write(answer)
+    st.session_state.messages.append({"role": "assistant", "content": answer})
 
     with st.chat_message("assistant"):
         with st.spinner("Looking it up..."):
