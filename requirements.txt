@@ -3,9 +3,11 @@ pandas
 python-dotenv
 openpyxl
 langchain-core
-langchain-huggingface
 langchain-community
-langchain-groq
 langchain-classic
-faiss-cpu
+langchain-groq
+langchain-huggingface
 sentence-transformers
+faiss-cpu
+torch
+torchvision
